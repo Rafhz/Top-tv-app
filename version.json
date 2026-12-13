@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
+  "versionCode": 5,
+  "versionName": "1.0.4",
   "apkUrl": "https://raw.githubusercontent.com/Rafhz/top-tv-app/main/TopTV.apk",
-  "notes": "Abas abrem ao passar o foco, lista sem linhas e mais fluida, carregamento com bolinhas e velocidade, logo real da Top TV e nova barra de informações na tela cheia."
+  "notes": "Logos dos canais guardados no aparelho e com fundo transparente, barra da tela cheia mais suave e sem o traço dourado, troca de abas mais rápida e tela preta só com as bolinhas enquanto o canal carrega."
 }
