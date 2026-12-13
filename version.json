@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
   "apkUrl": "https://raw.githubusercontent.com/Rafhz/top-tv-app/main/TopTV.apk",
-  "notes": "Tela refeita igual à referência: topo com ícone e nome, abas com moldura arredondada, Lista de Canais com logos redondos, prévia maior, fundo com formas e traços de luz, e foco deslizando suave no controle."
+  "notes": "Abas abrem ao passar o foco, lista sem linhas e mais fluida, carregamento com bolinhas e velocidade, logo real da Top TV e nova barra de informações na tela cheia."
 }
