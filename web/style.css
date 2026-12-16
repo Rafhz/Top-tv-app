@@ -48,25 +48,25 @@ button { font-family: inherit; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .logo-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--accent);
   color: #fff;
   flex: 0 0 auto;
 }
 
 .brand-text {
-  font-size: clamp(18px, 1.8vw, 24px);
+  font-size: clamp(14px, 1.4vw, 17px);
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   line-height: 1;
 }
 .brand-top { color: var(--text); }
@@ -75,15 +75,15 @@ button { font-family: inherit; }
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: #0e1420;
@@ -94,7 +94,7 @@ button { font-family: inherit; }
   transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 .icon-btn:focus {
-  transform: scale(1.12);
+  transform: scale(1.10);
   background: var(--surface-high);
   color: var(--text);
   border: 2px solid var(--accent);
@@ -102,17 +102,17 @@ button { font-family: inherit; }
 
 .top-divider {
   width: 1px;
-  height: 26px;
+  height: 20px;
   background: rgba(255, 255, 255, 0.10);
-  margin: 0 8px;
+  margin: 0 4px;
 }
 
 .net-indicator {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: #0e1420;
@@ -121,8 +121,8 @@ button { font-family: inherit; }
 .net-indicator.offline { color: var(--text-muted); }
 
 .clock {
-  margin-left: 12px;
-  font-size: clamp(17px, 1.6vw, 20px);
+  margin-left: 8px;
+  font-size: clamp(14px, 1.4vw, 16px);
   font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -132,7 +132,7 @@ button { font-family: inherit; }
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  padding-top: 16px;
+  padding-top: 12px;
 }
 
 .tabs {

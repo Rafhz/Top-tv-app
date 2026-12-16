@@ -193,22 +193,22 @@ private fun HomeHeader(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LogoMark(size = 46.dp)
-            Spacer(Modifier.width(12.dp))
+            LogoMark(size = 34.dp)
+            Spacer(Modifier.width(10.dp))
             Row {
                 Text(
                     text = "TOP",
                     color = TextPrimary,
-                    fontSize = 24.sp,
+                    fontSize = 17.sp,
                     fontWeight = FontWeight.Black,
-                    letterSpacing = 1.5.sp,
+                    letterSpacing = 1.2.sp,
                 )
                 Text(
                     text = "TV",
                     color = Accent,
-                    fontSize = 24.sp,
+                    fontSize = 17.sp,
                     fontWeight = FontWeight.Black,
-                    letterSpacing = 1.5.sp,
+                    letterSpacing = 1.2.sp,
                 )
             }
 
@@ -216,33 +216,33 @@ private fun HomeHeader(
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 HeaderIconButton(Icons.Filled.Search, "Buscar")
                 HeaderIconButton(Icons.Filled.FilterList, "Filtro")
                 HeaderIconButton(Icons.Filled.History, "Histórico")
                 HeaderIconButton(Icons.Filled.Person, "Perfil")
                 HeaderIconButton(Icons.Filled.Notifications, "Notificações")
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(4.dp))
                 Box(
                     modifier = Modifier
                         .width(1.dp)
-                        .height(26.dp)
+                        .height(20.dp)
                         .background(Color.White.copy(alpha = 0.10f)),
                 )
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(4.dp))
                 NetworkIndicator(network)
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(8.dp))
                 Text(
                     text = clock,
                     color = TextPrimary,
-                    fontSize = 20.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -287,7 +287,7 @@ private fun HeaderIconButton(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
-    val scale by animateFloatAsState(if (focused) 1.12f else 1f, label = "iconScale")
+    val scale by animateFloatAsState(if (focused) 1.10f else 1f, label = "iconScale")
     val background by animateColorAsState(
         targetValue = if (focused) SurfaceHigh else Color(0xFF0E1420),
         label = "iconBackground",
@@ -299,7 +299,7 @@ private fun HeaderIconButton(
                 scaleX = scale
                 scaleY = scale
             }
-            .size(44.dp)
+            .size(34.dp)
             .background(background, CircleShape)
             .border(
                 width = if (focused) 2.dp else 1.dp,
@@ -317,7 +317,7 @@ private fun HeaderIconButton(
             imageVector = icon,
             contentDescription = label,
             tint = if (focused) TextPrimary else TextSecondary,
-            modifier = Modifier.size(22.dp),
+            modifier = Modifier.size(17.dp),
         )
     }
 }
@@ -338,7 +338,7 @@ private fun NetworkIndicator(network: NetworkKind) {
 
     Box(
         modifier = Modifier
-            .size(44.dp)
+            .size(34.dp)
             .background(Color(0xFF0E1420), CircleShape)
             .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape),
         contentAlignment = Alignment.Center,
@@ -347,7 +347,7 @@ private fun NetworkIndicator(network: NetworkKind) {
             imageVector = icon,
             contentDescription = description,
             tint = tint,
-            modifier = Modifier.size(22.dp),
+            modifier = Modifier.size(17.dp),
         )
     }
 }
