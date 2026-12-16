@@ -1,0 +1,13 @@
+{
+  "entrypoint": "web-preview/worker.js",
+  "compatibilityDate": "2025-01-01",
+  "modules": [
+    {
+      "name": "web-preview/worker.js",
+      "type": "esm",
+      "path": "web-preview/worker.js"
+    }
+  ],
+  "assetsDirectory": "web",
+  "spa": false
+}

@@ -1,0 +1,73 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Build release APK
+        env:
+          VERSION_BUILD: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Prepare files
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk TopTV.apk
+          VERSION_CODE=$((100 + ${{ github.run_number }}))
+          cat > version.json <<EOF
+          {
+            "versionCode": ${VERSION_CODE},
+            "versionName": "1.0.${{ github.run_number }}",
+            "apkUrl": "https://github.com/Rafhz/Top-tv-app/releases/latest/download/TopTV.apk",
+            "notes": "Nova versao gerada automaticamente pelo GitHub Actions (build ${{ github.run_number }})."
+          }
+          EOF
+          cat version.json
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" TopTV.apk version.json \
+            --title "Top TV 1.0.${{ github.run_number }}" \
+            --notes "APK gerado automaticamente a partir do commit ${{ github.sha }}."
+
+      - name: Commit version.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git commit -m "Atualiza version.json (build ${{ github.run_number }}) [skip ci]" || echo "nada para commitar"
+          git push
