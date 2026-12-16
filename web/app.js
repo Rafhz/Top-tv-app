@@ -2,46 +2,61 @@
   "use strict";
 
   var CHANNELS = [
-    { id: "c01", number: 1, name: "Globo", category: "Abertos", accent: "#2563EB" },
-    { id: "c02", number: 2, name: "SBT", category: "Abertos", accent: "#E11D48" },
-    { id: "c03", number: 3, name: "Record", category: "Abertos", accent: "#7C3AED" },
-    { id: "c04", number: 4, name: "Band", category: "Abertos", accent: "#DB2777" },
-    { id: "c05", number: 5, name: "RedeTV", category: "Abertos", accent: "#DC2626" },
-    { id: "c06", number: 6, name: "Cultura", category: "Abertos", accent: "#0D9488" },
-    { id: "c07", number: 10, name: "SporTV", category: "Esportes", accent: "#16A34A" },
-    { id: "c08", number: 11, name: "ESPN", category: "Esportes", accent: "#B91C1C" },
-    { id: "c09", number: 12, name: "FOX Sports", category: "Esportes", accent: "#1D4ED8" },
-    { id: "c10", number: 13, name: "BandSports", category: "Esportes", accent: "#EA580C" },
-    { id: "c11", number: 20, name: "Telecine Premium", category: "Filmes", accent: "#9333EA" },
-    { id: "c12", number: 21, name: "Megapix", category: "Filmes", accent: "#0891B2" },
-    { id: "c13", number: 22, name: "Cinema", category: "Filmes", accent: "#BE185D" },
-    { id: "c14", number: 30, name: "HBO", category: "Séries", accent: "#334155" },
-    { id: "c15", number: 31, name: "Warner", category: "Séries", accent: "#1E40AF" },
-    { id: "c16", number: 40, name: "GloboNews", category: "Notícias", accent: "#0E7490" },
-    { id: "c17", number: 41, name: "CNN Brasil", category: "Notícias", accent: "#B91C1C" },
-    { id: "c18", number: 42, name: "BandNews", category: "Notícias", accent: "#C2410C" },
-    { id: "c19", number: 50, name: "Cartoon", category: "Infantil", accent: "#F59E0B" },
-    { id: "c20", number: 51, name: "Discovery Kids", category: "Infantil", accent: "#10B981" },
-    { id: "c21", number: 60, name: "Discovery", category: "Documentário", accent: "#1E3A8A" },
-    { id: "c22", number: 61, name: "NatGeo", category: "Documentário", accent: "#EAB308" },
-    { id: "c23", number: 62, name: "History", category: "Documentário", accent: "#78350F" }
+    { id: "c01", number: 1, name: "Globo", category: "Abertos", accent: "#2563EB", program: "Novela das Sete", schedule: "18:00 – 19:00" },
+    { id: "c02", number: 2, name: "SBT", category: "Abertos", accent: "#E11D48", program: "Programa da Tarde", schedule: "16:00 – 17:30" },
+    { id: "c03", number: 3, name: "Record", category: "Abertos", accent: "#7C3AED", program: "Cidade Alerta", schedule: "16:30 – 17:25" },
+    { id: "c04", number: 4, name: "Band", category: "Abertos", accent: "#DB2777", program: "Brasil Urgente", schedule: "16:00 – 18:00" },
+    { id: "c05", number: 5, name: "RedeTV", category: "Abertos", accent: "#DC2626", program: "RedeTV News", schedule: "17:00 – 18:00" },
+    { id: "c06", number: 6, name: "Cultura", category: "Abertos", accent: "#0D9488", program: "Metrópolis", schedule: "17:00 – 18:00" },
+    { id: "c07", number: 10, name: "SporTV", category: "Esportes", accent: "#16A34A", program: "Campeonato Brasileiro", schedule: "16:30 – 18:00" },
+    { id: "c08", number: 11, name: "ESPN", category: "Esportes", accent: "#B91C1C", program: "Mesa Redonda", schedule: "16:00 – 17:30" },
+    { id: "c09", number: 12, name: "FOX Sports", category: "Esportes", accent: "#1D4ED8", program: "Central Fox", schedule: "17:00 – 18:00" },
+    { id: "c10", number: 13, name: "BandSports", category: "Esportes", accent: "#EA580C", program: "Esporte Total", schedule: "16:30 – 17:25" },
+    { id: "c11", number: 20, name: "Telecine Premium", category: "Filmes", accent: "#9333EA", program: "Criminal Minds", schedule: "16:30 – 17:25" },
+    { id: "c12", number: 21, name: "Megapix", category: "Filmes", accent: "#0891B2", program: "Sessão da Tarde", schedule: "15:00 – 17:00" },
+    { id: "c13", number: 22, name: "Cinema", category: "Filmes", accent: "#BE185D", program: "Grandes Clássicos", schedule: "16:00 – 18:00" },
+    { id: "c14", number: 30, name: "HBO", category: "Séries", accent: "#334155", program: "Sobrenatural", schedule: "16:30 – 17:25" },
+    { id: "c15", number: 31, name: "Warner", category: "Séries", accent: "#1E40AF", program: "The Big Bang Theory", schedule: "16:00 – 16:30" },
+    { id: "c16", number: 40, name: "GloboNews", category: "Notícias", accent: "#0E7490", program: "Edição da Tarde", schedule: "16:00 – 18:00" },
+    { id: "c17", number: 41, name: "CNN Brasil", category: "Notícias", accent: "#B91C1C", program: "CNN Prime", schedule: "17:00 – 18:00" },
+    { id: "c18", number: 42, name: "BandNews", category: "Notícias", accent: "#C2410C", program: "BandNews em Foco", schedule: "16:30 – 17:25" },
+    { id: "c19", number: 50, name: "Cartoon", category: "Infantil", accent: "#F59E0B", program: "Desenhos Animados", schedule: "16:00 – 17:30" },
+    { id: "c20", number: 51, name: "Discovery Kids", category: "Infantil", accent: "#10B981", program: "Crianças Curiosas", schedule: "16:30 – 17:00" },
+    { id: "c21", number: 60, name: "Discovery", category: "Documentário", accent: "#1E3A8A", program: "Ouro Selvagem", schedule: "16:00 – 17:00" },
+    { id: "c22", number: 61, name: "NatGeo", category: "Documentário", accent: "#EAB308", program: "Segredos do Mar", schedule: "16:30 – 17:25" },
+    { id: "c23", number: 62, name: "History", category: "Documentário", accent: "#78350F", program: "Trato Feito", schedule: "17:00 – 17:30" },
+    { id: "c24", number: 70, name: "Anime FHD", category: "Anime", accent: "#F97316", program: "One Piece", schedule: "16:30 – 17:00" },
+    { id: "c25", number: 71, name: "Anime HD", category: "Anime", accent: "#E11D48", program: "Naruto", schedule: "17:00 – 17:30" },
+    { id: "c26", number: 72, name: "Anime SD", category: "Anime", accent: "#8B5CF6", program: "Cavaleiros do Zodíaco", schedule: "16:00 – 16:30" }
   ];
 
+  var TABS = [
+    { id: "tv", label: "TV" },
+    { id: "jogos", label: "JOGOS" },
+    { id: "destaques", label: "DESTAQUES" },
+    { id: "filmes", label: "FILMES" },
+    { id: "series", label: "SÉRIES" },
+    { id: "kids", label: "KIDS", colorful: true },
+    { id: "anime", label: "ANIME" },
+    { id: "explorar", label: "EXPLORAR" }
+  ];
+
+  var DESTAQUE_IDS = ["c01", "c07", "c11", "c14", "c19", "c22"];
+
   var state = {
-    tab: "channels",
-    category: "Todos",
+    tab: "tv",
     favorites: new Set(),
+    previewId: null,
     playingId: null,
     lastOpenedId: null
   };
 
   var homeEl = document.getElementById("home");
   var tabsEl = document.getElementById("tabs");
-  var categoriesEl = document.getElementById("categories");
-  var gridEl = document.getElementById("grid");
-  var emptyEl = document.getElementById("empty");
-  var hintsEl = document.getElementById("hints");
-  var gridWrapEl = document.getElementById("gridWrap");
+  var listEl = document.getElementById("channelList");
+  var videoBoxEl = document.getElementById("videoBox");
+  var previewChannelEl = document.getElementById("previewChannel");
+  var previewProgramEl = document.getElementById("previewProgram");
   var playerEl = document.getElementById("player");
 
   function initialsOf(name) {
@@ -68,20 +83,19 @@
     );
   }
 
-  function categories() {
-    var list = ["Todos"];
-    CHANNELS.forEach(function (c) {
-      if (list.indexOf(c.category) === -1) list.push(c.category);
-    });
-    return list;
-  }
-
   function visibleChannels() {
-    return CHANNELS.filter(function (channel) {
-      var tabOk = state.tab === "channels" || state.favorites.has(channel.id);
-      var categoryOk = state.category === "Todos" || channel.category === state.category;
-      return tabOk && categoryOk;
-    });
+    switch (state.tab) {
+      case "tv": return CHANNELS;
+      case "jogos": return CHANNELS.filter(function (c) { return c.category === "Esportes"; });
+      case "destaques": return CHANNELS.filter(function (c) { return DESTAQUE_IDS.indexOf(c.id) !== -1; });
+      case "filmes": return CHANNELS.filter(function (c) { return c.category === "Filmes"; });
+      case "series": return CHANNELS.filter(function (c) { return c.category === "Séries"; });
+      case "kids": return CHANNELS.filter(function (c) { return c.category === "Infantil"; });
+      case "anime": return CHANNELS.filter(function (c) { return c.category === "Anime"; });
+      case "explorar":
+        return CHANNELS.filter(function (c) { return c.category === "Notícias" || c.category === "Documentário"; });
+      default: return CHANNELS;
+    }
   }
 
   function channelById(id) {
@@ -94,68 +108,57 @@
   /* ---------- Render ---------- */
   function renderTabs() {
     tabsEl.innerHTML = "";
-    [
-      { id: "channels", label: "Canais" },
-      { id: "favorites", label: state.favorites.size > 0 ? "Favoritos  " + state.favorites.size : "Favoritos" }
-    ].forEach(function (tab) {
+    TABS.forEach(function (tab) {
       var btn = document.createElement("button");
       btn.className = "tab focusable" + (state.tab === tab.id ? " selected" : "");
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", state.tab === tab.id ? "true" : "false");
-      btn.textContent = tab.label;
+      if (tab.colorful) {
+        btn.setAttribute("aria-label", tab.label);
+        var colors = ["#FF5FA2", "#FFD166", "#4ADE80", "#38BDF8"];
+        tab.label.split("").forEach(function (letter, i) {
+          var span = document.createElement("span");
+          span.className = "kids-letter";
+          span.style.color = colors[i % colors.length];
+          span.textContent = letter;
+          btn.appendChild(span);
+        });
+      } else {
+        btn.textContent = tab.label;
+      }
       btn.addEventListener("click", function () {
         if (state.tab === tab.id) return;
         state.tab = tab.id;
-        render();
-        focusFirstCard();
+        state.previewId = null;
+        renderTabs();
+        renderList();
+        renderPreview();
+        focusFirstRow();
       });
       tabsEl.appendChild(btn);
     });
   }
 
-  function renderCategories() {
-    categoriesEl.innerHTML = "";
-    categoriesEl.classList.toggle("hidden", state.tab !== "channels");
-    if (state.tab !== "channels") return;
-    categories().forEach(function (category) {
-      var btn = document.createElement("button");
-      btn.className = "chip focusable" + (state.category === category ? " selected" : "");
-      btn.textContent = category;
-      btn.addEventListener("click", function () {
-        if (state.category === category) return;
-        state.category = category;
-        render();
-        focusFirstCard();
-      });
-      categoriesEl.appendChild(btn);
-    });
-  }
-
-  function renderGrid() {
+  function renderList() {
     var visible = visibleChannels();
-    gridEl.innerHTML = "";
-    gridEl.hidden = visible.length === 0;
-    emptyEl.hidden = visible.length !== 0;
-
+    listEl.innerHTML = "";
     visible.forEach(function (channel, index) {
-      var card = document.createElement("button");
-      card.className = "card focusable";
-      card.dataset.channelId = channel.id;
-      card.setAttribute("aria-label", channel.name + ", " + channel.category + ", canal " + channel.number);
+      var row = document.createElement("button");
+      row.className = "channel-row focusable";
+      row.type = "button";
+      row.setAttribute("role", "option");
+      row.dataset.channelId = channel.id;
+      row.setAttribute("aria-label", channel.number + " " + channel.name);
+      row.innerHTML =
+        logoHtml(channel, 34, 12) +
+        '<span class="channel-name">' + channel.number + " " + channel.name + "</span>" +
+        (state.favorites.has(channel.id) ? '<span class="row-star" aria-label="Favorito">★</span>' : "");
 
-      var isFav = state.favorites.has(channel.id);
-      card.innerHTML =
-        '<span class="card-top">' +
-          logoHtml(channel, 50, 17) +
-          '<span class="card-number">' + (isFav ? '<span class="card-star" aria-label="Favorito">★</span>' : "") +
-          "#" + channel.number + "</span>" +
-        "</span>" +
-        '<span class="card-bottom">' +
-          '<span class="card-name">' + channel.name + "</span>" +
-          '<span class="card-category">' + channel.category + "</span>" +
-        "</span>";
+      row.addEventListener("focus", function () {
+        state.previewId = channel.id;
+        renderPreview();
+      });
 
-      // Segurar OK (ou clique longo) marca/desmarca favorito.
       var pressTimer = null;
       var longPressed = false;
 
@@ -173,29 +176,26 @@
         }
       }
 
-      card.addEventListener("pointerdown", startPress);
-      card.addEventListener("pointerup", cancelPress);
-      card.addEventListener("pointerleave", cancelPress);
-      card.addEventListener("pointercancel", cancelPress);
+      row.addEventListener("pointerdown", startPress);
+      row.addEventListener("pointerup", cancelPress);
+      row.addEventListener("pointerleave", cancelPress);
+      row.addEventListener("pointercancel", cancelPress);
 
-      card.addEventListener("keydown", function (e) {
+      row.addEventListener("keydown", function (e) {
         if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
           e.preventDefault();
           startPress();
         }
       });
-      card.addEventListener("keyup", function (e) {
+      row.addEventListener("keyup", function (e) {
         if (e.key === "Enter" || e.key === " ") {
           cancelPress();
           if (!longPressed) openPlayer(channel.id);
           longPressed = false;
         }
       });
-      card.addEventListener("keydown", function (e) {
-        if (e.key === " " && !e.repeat) e.preventDefault();
-      });
 
-      card.addEventListener("click", function () {
+      row.addEventListener("click", function () {
         if (longPressed) {
           longPressed = false;
           return;
@@ -203,32 +203,44 @@
         openPlayer(channel.id);
       });
 
-      card.addEventListener("contextmenu", function (e) {
+      row.addEventListener("contextmenu", function (e) {
         e.preventDefault();
-        toggleFavorite(channel.id, card);
+        toggleFavorite(channel.id);
       });
 
-      if (index === 0) card.dataset.first = "true";
-      gridEl.appendChild(card);
+      if (index === 0) row.dataset.first = "true";
+      listEl.appendChild(row);
     });
   }
 
-  function renderHints() {
-    var items = [
-      { key: "▲▼◀▶", action: "Navegar" },
-      { key: "OK / Enter", action: "Abrir canal" }
-    ];
-    if (state.tab === "channels") {
-      items.push({ key: "Segure OK", action: "Favoritar" });
+  function currentPreviewChannel() {
+    var visible = visibleChannels();
+    var found = null;
+    for (var i = 0; i < visible.length; i++) {
+      if (visible[i].id === state.previewId) found = visible[i];
     }
-    hintsEl.innerHTML = items
-      .map(function (item) {
-        return (
-          '<span class="hint"><span class="hint-key">' + item.key +
-          '</span><span class="hint-action">' + item.action + "</span></span>"
-        );
-      })
-      .join("");
+    return found || visible[0] || CHANNELS[0];
+  }
+
+  function renderPreview() {
+    var channel = currentPreviewChannel();
+    if (!channel) return;
+    videoBoxEl.style.background =
+      "radial-gradient(circle 900px at 50% 45%," + hexToRgba(channel.accent, 0.55) + ", #050B14)";
+    videoBoxEl.innerHTML =
+      '<div class="video-center">' +
+        logoHtml(channel, 86, 29) +
+        '<div class="video-name">' + channel.name + "</div>" +
+        '<div class="video-note">Prévia do canal — pressione OK na lista para assistir</div>' +
+      "</div>" +
+      '<span class="video-logo-tr">' + logoHtml(channel, 36, 12) + "</span>" +
+      '<span class="video-grid-btn" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>' +
+      "</span>" +
+      '<div class="video-progress"><span></span></div>';
+
+    previewChannelEl.textContent = channel.name;
+    previewProgramEl.textContent = channel.program + " · " + channel.schedule;
   }
 
   function renderPlayer() {
@@ -251,7 +263,7 @@
       '<div class="player-center">' +
         logoHtml(channel, 116, 40) +
         '<div class="player-name">' + channel.name + "</div>" +
-        '<div class="player-meta">#' + channel.number + "  •  " + channel.category + "</div>" +
+        '<div class="player-meta">#' + channel.number + "  •  " + channel.category + "  •  " + channel.program + " · " + channel.schedule + "</div>" +
         '<div class="player-note">Prévia da interface — o vídeo será conectado depois</div>' +
       "</div>" +
       '<div class="player-bottom">' +
@@ -270,16 +282,9 @@
     });
   }
 
-  function render() {
-    renderTabs();
-    renderCategories();
-    renderGrid();
-    renderHints();
-  }
-
   /* ---------- Actions ---------- */
-  function focusFirstCard() {
-    var first = gridEl.querySelector('[data-first="true"]');
+  function focusFirstRow() {
+    var first = listEl.querySelector('[data-first="true"]');
     if (first) first.focus();
   }
 
@@ -288,23 +293,22 @@
     if (first) first.focus();
   }
 
-  function toggleFavorite(id, fallbackEl) {
+  function toggleFavorite(id) {
     if (state.favorites.has(id)) state.favorites.delete(id);
     else state.favorites.add(id);
 
-    var activeId = document.activeElement && document.activeElement.dataset
-      ? document.activeElement.dataset.channelId
-      : null;
-
-    render();
-    renderPlayer();
-
     if (state.playingId) {
+      renderPlayer();
       focusPlayerFirst();
-    } else if (activeId) {
-      var card = gridEl.querySelector('[data-channel-id="' + activeId + '"]');
-      if (card) card.focus();
-      else if (fallbackEl && document.contains(fallbackEl)) fallbackEl.focus();
+    } else {
+      var activeId = document.activeElement && document.activeElement.dataset
+        ? document.activeElement.dataset.channelId
+        : null;
+      renderList();
+      if (activeId) {
+        var row = listEl.querySelector('[data-channel-id="' + activeId + '"]');
+        if (row) row.focus();
+      }
     }
   }
 
@@ -321,10 +325,10 @@
     homeEl.hidden = false;
     renderPlayer();
     var target = state.lastOpenedId
-      ? gridEl.querySelector('[data-channel-id="' + state.lastOpenedId + '"]')
+      ? listEl.querySelector('[data-channel-id="' + state.lastOpenedId + '"]')
       : null;
     if (target) target.focus();
-    else focusFirstCard();
+    else focusFirstRow();
   }
 
   function stepChannel(delta) {
@@ -454,6 +458,8 @@
   }
 
   setupStatus();
-  render();
-  focusFirstCard();
+  renderTabs();
+  renderList();
+  renderPreview();
+  focusFirstRow();
 })();

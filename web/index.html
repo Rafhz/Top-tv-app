@@ -10,14 +10,21 @@
 <body>
   <div id="app" class="app">
     <div class="screen home" id="home">
+      <svg class="bg-triangle" viewBox="0 0 300 300" aria-hidden="true">
+        <polygon points="150,12 40,248 260,248" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="10" />
+      </svg>
+
       <header class="topbar">
         <div class="brand">
           <span class="logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
           </span>
-          <span class="brand-text"><span class="brand-top">TOP</span><span class="brand-tv">TV</span></span>
+          <span class="brand-name">Top TV</span>
         </div>
         <div class="top-actions">
+          <button class="icon-btn focusable" type="button" aria-label="Atualizar" title="Atualizar">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" /></svg>
+          </button>
           <button class="icon-btn focusable" type="button" aria-label="Buscar" title="Buscar">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" /></svg>
           </button>
@@ -33,24 +40,32 @@
           <button class="icon-btn focusable" type="button" aria-label="Notificações" title="Notificações">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" /></svg>
           </button>
-          <span class="top-divider" aria-hidden="true"></span>
           <span class="net-indicator" id="netStatus" role="img" aria-label="Rede"></span>
           <span class="clock" id="clock">--:--</span>
         </div>
       </header>
-      <div class="subbar">
-        <div class="tabs" id="tabs" role="tablist" aria-label="Seções"></div>
-      </div>
-      <div class="categories" id="categories" role="group" aria-label="Categorias"></div>
-      <main class="grid-wrap" id="gridWrap">
-        <div class="grid" id="grid"></div>
-        <div class="empty" id="empty" hidden>
-          <div class="empty-icon">★</div>
-          <div class="empty-title">Nenhum canal favorito ainda</div>
-          <div class="empty-text">Na lista de canais, segure OK em um canal para adicionar aos favoritos.</div>
-        </div>
+
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Categorias"></nav>
+
+      <main class="content">
+        <aside class="channel-panel">
+          <div class="panel-title">Lista de Canais</div>
+          <div class="channel-list" id="channelList" role="listbox" aria-label="Lista de Canais"></div>
+          <div class="menu-hint">
+            <span>Pressione</span>
+            <span class="key-badge">MENU</span>
+            <span>para pesquisar</span>
+          </div>
+        </aside>
+
+        <section class="preview-panel" aria-label="Prévia do canal">
+          <div class="video" id="videoBox"></div>
+          <div class="preview-info">
+            <span class="preview-channel" id="previewChannel"></span>
+            <span class="preview-program" id="previewProgram"></span>
+          </div>
+        </section>
       </main>
-      <footer class="hints" id="hints"></footer>
     </div>
     <div class="player" id="player" hidden></div>
   </div>

@@ -6,4 +6,6 @@ data class Channel(
     val name: String,
     val category: String,
     val accent: Long,
+    val program: String,
+    val schedule: String,
 )

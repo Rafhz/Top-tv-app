@@ -15,17 +15,11 @@ import com.toptv.tv.update.UpdateManager
 import com.toptv.tv.update.UpdateState
 import kotlinx.coroutines.launch
 
-enum class HomeTab(val label: String) {
-    Channels("Canais"),
-    Favorites("Favoritos"),
-}
-
 @Composable
 fun TopTvApp() {
     val channels = remember { SampleChannels.list }
     var favorites by remember { mutableStateOf(setOf<String>()) }
-    var selectedTab by remember { mutableStateOf(HomeTab.Channels) }
-    var selectedCategory by remember { mutableStateOf("Todos") }
+    var selectedTab by remember { mutableStateOf("tv") }
     var playingId by remember { mutableStateOf<String?>(null) }
 
     val context: Context = LocalContext.current
@@ -63,7 +57,7 @@ fun TopTvApp() {
                     updateState = UpdateState.Ready(info, file, needPermission = true)
                 }
             } catch (_: Exception) {
-                updateState = UpdateState.Error("O download falhou. Tente de novo.")
+                updateState = UpdateState.Error("O download falhou. Toque no ícone de download para tentar de novo.")
             }
         }
     }
@@ -87,20 +81,20 @@ fun TopTvApp() {
 
     val updateLabel = when (val state = updateState) {
         UpdateState.Idle -> "Atualizar"
-        UpdateState.Checking -> "Verificando…"
-        UpdateState.UpToDate -> "Atualizado ✓"
-        is UpdateState.Available -> "Atualizar ${state.info.versionName}"
-        is UpdateState.Downloading -> "Baixando… ${state.progress}%"
+        UpdateState.Checking -> "Verificando atualização"
+        UpdateState.UpToDate -> "Aplicativo atualizado"
+        is UpdateState.Available -> "Baixar atualização ${state.info.versionName}"
+        is UpdateState.Downloading -> "Baixando ${state.progress}%"
         is UpdateState.Ready -> "Instalar ${state.info.versionName}"
-        is UpdateState.Error -> "Tentar de novo"
+        is UpdateState.Error -> "Tentar atualizar de novo"
     }
+    val updatePercent = (updateState as? UpdateState.Downloading)?.progress
     val updateEnabled = updateState !is UpdateState.Checking && updateState !is UpdateState.Downloading
     val updateHighlighted = updateState is UpdateState.Available || updateState is UpdateState.Ready
     val updateNotice = when (val state = updateState) {
-        UpdateState.UpToDate -> "Você está na versão mais recente (${BuildConfig.VERSION_NAME})."
-        is UpdateState.Available -> "Nova versão ${state.info.versionName} disponível. Pressione OK em \"$updateLabel\"."
+        is UpdateState.Available -> "Nova versão ${state.info.versionName} disponível. Pressione OK no ícone de download (o primeiro)."
         is UpdateState.Ready -> if (state.needPermission) {
-            "Permita instalar apps nesta TV e pressione OK em \"$updateLabel\" de novo."
+            "Permita instalar apps nesta TV e pressione OK no ícone de download de novo."
         } else {
             "Download concluído. Siga o instalador do Android para concluir a atualização."
         }
@@ -130,11 +124,10 @@ fun TopTvApp() {
             favorites = favorites,
             selectedTab = selectedTab,
             onTabChange = { selectedTab = it },
-            selectedCategory = selectedCategory,
-            onCategoryChange = { selectedCategory = it },
             onToggleFavorite = { favorites = favorites.toggle(it) },
             onOpenChannel = { playingId = it },
             updateLabel = updateLabel,
+            updatePercent = updatePercent,
             updateEnabled = updateEnabled,
             updateHighlighted = updateHighlighted,
             updateNotice = updateNotice,
