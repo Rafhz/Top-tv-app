@@ -70,6 +70,11 @@ fun HomeScreen(
     onCategoryChange: (String) -> Unit,
     onToggleFavorite: (String) -> Unit,
     onOpenChannel: (String) -> Unit,
+    updateLabel: String,
+    updateEnabled: Boolean,
+    updateHighlighted: Boolean,
+    updateNotice: String?,
+    onUpdateClick: () -> Unit,
 ) {
     val categories = remember(channels) {
         listOf("Todos") + channels.map { it.category }.distinct()
@@ -100,9 +105,24 @@ fun HomeScreen(
                 selectedTab = selectedTab,
                 onTabChange = onTabChange,
                 favoritesCount = favorites.size,
+                updateLabel = updateLabel,
+                updateEnabled = updateEnabled,
+                updateHighlighted = updateHighlighted,
+                onUpdateClick = onUpdateClick,
             )
 
-            Spacer(Modifier.height(22.dp))
+            if (updateNotice != null) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = updateNotice,
+                    color = TextSecondary,
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(start = 4.dp),
+                )
+                Spacer(Modifier.height(16.dp))
+            } else {
+                Spacer(Modifier.height(22.dp))
+            }
 
             if (selectedTab == HomeTab.Channels) {
                 CategoryRow(
@@ -150,6 +170,10 @@ private fun HomeHeader(
     selectedTab: HomeTab,
     onTabChange: (HomeTab) -> Unit,
     favoritesCount: Int,
+    updateLabel: String,
+    updateEnabled: Boolean,
+    updateHighlighted: Boolean,
+    onUpdateClick: () -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -174,6 +198,15 @@ private fun HomeHeader(
 
         Spacer(Modifier.weight(1f))
 
+        UpdateButton(
+            label = updateLabel,
+            enabled = updateEnabled,
+            highlighted = updateHighlighted,
+            onClick = onUpdateClick,
+        )
+
+        Spacer(Modifier.width(14.dp))
+
         Row(
             modifier = Modifier
                 .background(Color(0xFF0E1420), RoundedCornerShape(999.dp))
@@ -192,6 +225,58 @@ private fun HomeHeader(
                 onClick = { onTabChange(HomeTab.Favorites) },
             )
         }
+    }
+}
+
+@Composable
+private fun UpdateButton(
+    label: String,
+    enabled: Boolean,
+    highlighted: Boolean,
+    onClick: () -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val background by animateColorAsState(
+        targetValue = when {
+            highlighted -> Accent
+            focused -> SurfaceHigh
+            else -> Surface
+        },
+        label = "updateBackground",
+    )
+    val textColor = when {
+        !enabled -> TextMuted
+        highlighted || focused -> TextPrimary
+        else -> TextSecondary
+    }
+
+    Box(
+        modifier = Modifier
+            .background(background, RoundedCornerShape(999.dp))
+            .border(
+                width = if (focused) 2.dp else 1.dp,
+                color = when {
+                    focused -> Color.White.copy(alpha = 0.55f)
+                    highlighted -> Color.Transparent
+                    else -> Color.White.copy(alpha = 0.08f)
+                },
+                shape = RoundedCornerShape(999.dp),
+            )
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                enabled = enabled,
+                onClick = onClick,
+            )
+            .padding(horizontal = 22.dp, vertical = 12.dp),
+    ) {
+        Text(
+            text = label,
+            color = textColor,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }
 
