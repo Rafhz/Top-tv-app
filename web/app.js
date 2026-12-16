@@ -406,6 +406,54 @@
     }
   });
 
+  /* ---------- Relógio e status da rede ---------- */
+  function updateClock() {
+    var el = document.getElementById("clock");
+    if (!el) return;
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, "0");
+    var mm = String(now.getMinutes()).padStart(2, "0");
+    el.textContent = hh + ":" + mm;
+  }
+
+  var ICON_WIFI =
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>';
+  var ICON_ETHERNET =
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 3h10v7h3v11H4V10h3V3zm2 2v7H6v7h2v-4h8v4h2v-7h-3V5H9zm2 2h2v2h-2V7z"/></svg>';
+  var ICON_OFFLINE =
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M2.27 2.27 1 3.55l2.1 2.1A16.03 16.03 0 0 0 1 9l2 2c1.24-1.24 2.7-2.12 4.24-2.65L9 10.11A7.11 7.11 0 0 0 5 13l2 2c.9-.9 2-1.5 3.17-1.78L20.45 23 22 21.45 2.27 2.27zM9 17l3 3 3-3a4.24 4.24 0 0 0-6 0zM12 6c3.35 0 6.53 1.28 8.94 3.66l2-2A15.96 15.96 0 0 0 12 3c-.71 0-1.4.05-2.09.14L12 5.23V6z"/></svg>';
+
+  function updateNetwork() {
+    var el = document.getElementById("netStatus");
+    if (!el) return;
+    var type = navigator.connection && navigator.connection.type;
+    var online = navigator.onLine;
+    var html, label, isOffline = !online;
+    if (!online) {
+      html = ICON_OFFLINE;
+      label = "Sem conexão";
+    } else if (type === "ethernet") {
+      html = ICON_ETHERNET;
+      label = "Conectado no cabo de rede";
+    } else {
+      html = ICON_WIFI;
+      label = "Conectado no Wi-Fi";
+    }
+    el.innerHTML = html;
+    el.setAttribute("aria-label", label);
+    el.title = label;
+    el.classList.toggle("offline", isOffline);
+  }
+
+  function setupStatus() {
+    updateClock();
+    window.setInterval(updateClock, 1000);
+    updateNetwork();
+    window.addEventListener("online", updateNetwork);
+    window.addEventListener("offline", updateNetwork);
+  }
+
+  setupStatus();
   render();
   focusFirstCard();
 })();

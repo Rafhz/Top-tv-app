@@ -27,9 +27,18 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Lan
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,6 +53,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -175,56 +185,170 @@ private fun HomeHeader(
     updateHighlighted: Boolean,
     onUpdateClick: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row {
-            Text(
-                text = "TOP",
-                color = TextPrimary,
-                fontSize = 34.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 2.sp,
-            )
-            Text(
-                text = "TV",
-                color = Accent,
-                fontSize = 34.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 2.sp,
-            )
+    val network = rememberNetworkKind()
+    val clock = rememberClock()
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LogoMark(size = 46.dp)
+            Spacer(Modifier.width(12.dp))
+            Row {
+                Text(
+                    text = "TOP",
+                    color = TextPrimary,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.5.sp,
+                )
+                Text(
+                    text = "TV",
+                    color = Accent,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.5.sp,
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                HeaderIconButton(Icons.Filled.Search, "Buscar")
+                HeaderIconButton(Icons.Filled.FilterList, "Filtro")
+                HeaderIconButton(Icons.Filled.History, "Histórico")
+                HeaderIconButton(Icons.Filled.Person, "Perfil")
+                HeaderIconButton(Icons.Filled.Notifications, "Notificações")
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .width(1.dp)
+                        .height(26.dp)
+                        .background(Color.White.copy(alpha = 0.10f)),
+                )
+                Spacer(Modifier.width(8.dp))
+                NetworkIndicator(network)
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    text = clock,
+                    color = TextPrimary,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
         }
 
-        Spacer(Modifier.weight(1f))
-
-        UpdateButton(
-            label = updateLabel,
-            enabled = updateEnabled,
-            highlighted = updateHighlighted,
-            onClick = onUpdateClick,
-        )
-
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.height(16.dp))
 
         Row(
-            modifier = Modifier
-                .background(Color(0xFF0E1420), RoundedCornerShape(999.dp))
-                .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(999.dp))
-                .padding(5.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            TabButton(
-                label = HomeTab.Channels.label,
-                selected = selectedTab == HomeTab.Channels,
-                onClick = { onTabChange(HomeTab.Channels) },
-            )
-            TabButton(
-                label = if (favoritesCount > 0) "${HomeTab.Favorites.label}  $favoritesCount" else HomeTab.Favorites.label,
-                selected = selectedTab == HomeTab.Favorites,
-                onClick = { onTabChange(HomeTab.Favorites) },
+            Row(
+                modifier = Modifier
+                    .background(Color(0xFF0E1420), RoundedCornerShape(999.dp))
+                    .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(999.dp))
+                    .padding(5.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                TabButton(
+                    label = HomeTab.Channels.label,
+                    selected = selectedTab == HomeTab.Channels,
+                    onClick = { onTabChange(HomeTab.Channels) },
+                )
+                TabButton(
+                    label = if (favoritesCount > 0) "${HomeTab.Favorites.label}  $favoritesCount" else HomeTab.Favorites.label,
+                    selected = selectedTab == HomeTab.Favorites,
+                    onClick = { onTabChange(HomeTab.Favorites) },
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            UpdateButton(
+                label = updateLabel,
+                enabled = updateEnabled,
+                highlighted = updateHighlighted,
+                onClick = onUpdateClick,
             )
         }
+    }
+}
+
+@Composable
+private fun HeaderIconButton(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit = {},
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val scale by animateFloatAsState(if (focused) 1.12f else 1f, label = "iconScale")
+    val background by animateColorAsState(
+        targetValue = if (focused) SurfaceHigh else Color(0xFF0E1420),
+        label = "iconBackground",
+    )
+
+    Box(
+        modifier = Modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .size(44.dp)
+            .background(background, CircleShape)
+            .border(
+                width = if (focused) 2.dp else 1.dp,
+                color = if (focused) Accent else Color.White.copy(alpha = 0.08f),
+                shape = CircleShape,
+            )
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                onClick = onClick,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            tint = if (focused) TextPrimary else TextSecondary,
+            modifier = Modifier.size(22.dp),
+        )
+    }
+}
+
+@Composable
+private fun NetworkIndicator(network: NetworkKind) {
+    val icon = when (network) {
+        NetworkKind.Wifi -> Icons.Filled.Wifi
+        NetworkKind.Ethernet -> Icons.Filled.Lan
+        NetworkKind.Offline -> Icons.Filled.WifiOff
+    }
+    val description = when (network) {
+        NetworkKind.Wifi -> "Conectado no Wi-Fi"
+        NetworkKind.Ethernet -> "Conectado no cabo de rede"
+        NetworkKind.Offline -> "Sem conexão"
+    }
+    val tint = if (network == NetworkKind.Offline) TextMuted else Color(0xFF34D399)
+
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .background(Color(0xFF0E1420), CircleShape)
+            .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = description,
+            tint = tint,
+            modifier = Modifier.size(22.dp),
+        )
     }
 }
 

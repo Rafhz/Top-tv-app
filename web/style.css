@@ -38,7 +38,7 @@ button { font-family: inherit; }
   padding: 3.2vh 4vw;
 }
 
-.header {
+.topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -46,13 +46,94 @@ button { font-family: inherit; }
 }
 
 .brand {
-  font-size: clamp(26px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--accent);
+  color: #fff;
+  flex: 0 0 auto;
+}
+
+.brand-text {
+  font-size: clamp(18px, 1.8vw, 24px);
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   line-height: 1;
 }
 .brand-top { color: var(--text); }
 .brand-tv { color: var(--accent); }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0e1420;
+  color: var(--text-secondary);
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.icon-btn:focus {
+  transform: scale(1.12);
+  background: var(--surface-high);
+  color: var(--text);
+  border: 2px solid var(--accent);
+}
+
+.top-divider {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.10);
+  margin: 0 8px;
+}
+
+.net-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0e1420;
+  color: #34d399;
+}
+.net-indicator.offline { color: var(--text-muted); }
+
+.clock {
+  margin-left: 12px;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.subbar {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding-top: 16px;
+}
 
 .tabs {
   display: flex;
